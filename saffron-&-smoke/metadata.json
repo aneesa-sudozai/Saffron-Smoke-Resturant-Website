@@ -1,0 +1,6 @@
+{
+  "name": "Saffron & Smoke",
+  "description": "Premium Middle Eastern fusion grill restaurant in London - Where Fire Meets Flavor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

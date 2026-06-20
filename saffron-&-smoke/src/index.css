@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg-primary: #1a1a1a;
+  --color-bg-secondary: #242424;
+  --color-brand-saffron: #d97d3d;
+  --color-brand-saffron-light: #f4a259;
+  --color-brand-cream: #f5efe6;
+  --color-brand-cream-dim: #d5cebf;
+}
+
+/* Custom scroll reveal utility class used for intersection observer */
+.reveal-element {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-element.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Nav link hover underline effect */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--color-brand-saffron-light);
+  transform-origin: bottom right;
+  transition: transform 0.3s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Custom slow pulse animation for glowing primary action button */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(217, 125, 61, 0.4), 0 0 15px rgba(217, 125, 61, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(244, 162, 89, 0.7), 0 0 25px rgba(217, 125, 61, 0.5);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 2.5s infinite ease-in-out;
+}
+
+/* Hide scrollbar for gallery lightbox content */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
